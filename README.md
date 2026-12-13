@@ -1,7 +1,7 @@
 
 <!-- visual:start -->
 <p align="center">
-  <img src="assets/readme/card.svg" alt="tessera — UNDER DEVELOPMENT — not finished, not released. Federation mesh + CRM core with a hash-chained ledger. 748 tests, 53 documents, 4 claims unverified." width="100%">
+  <img src="assets/readme/card.svg" alt="tessera: UNDER DEVELOPMENT - not finished, not released. Federation mesh + CRM core with a hash-chained ledger. 748 tests, 53 documents, 4 claims unverified." width="100%">
 </p>
 <!-- visual:end -->
 > ## Status: under development
