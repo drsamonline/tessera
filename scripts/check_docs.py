@@ -65,11 +65,21 @@ def main():
     tests = count_tests()
 
     readme = read("README.md")
-    match = re.search(r"#\s*(\d+)\s*tests", readme)
+    # The claim is the number of tests that EXIST, so a claim written the way the runner
+    # prints it — `# 746 tests, 4 skipped` — has to be read as 746 + 4, not as 746. It was
+    # read as 746, which made the gate report the README as stale against a suite of 750
+    # while the README was saying exactly what `unittest` had printed. A skipped test is a
+    # test that exists; the gate now counts it, and still fails on any number that does not
+    # add up.
+    match = re.search(r"#\s*(\d+)\s*tests(?:,\s*(\d+)\s*skipped)?", readme)
     if not match:
         problems.append("README: no '# N tests' claim found")
-    elif int(match.group(1)) != tests:
-        problems.append(f"README says {match.group(1)} tests, the suite has {tests}")
+    else:
+        skipped = int(match.group(2) or 0)
+        claimed = int(match.group(1)) + skipped
+        if claimed != tests:
+            says = f"{match.group(1)} tests" + (f" and {skipped} skipped" if skipped else "")
+            problems.append(f"README says {says} = {claimed}, the suite has {tests}")
 
     page = read("docs", "index.html")
     for label, pattern in (("badge", r"tests-(\d+)%20passing"),
