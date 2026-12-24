@@ -14,3 +14,9 @@ pglast>=7
 # exited 1 with "No module named pytest", which gate-kit reports as "printed no
 # N passed line" and "the suite the README describes does not pass".
 pytest>=8
+
+# pyyaml — tests/test_server.py reads the compose file and the manifest with it and
+# skips two checks without it ("PyYAML is not installed; the structural checks need
+# it"). The gate-kit job on the PR printed 747 passed without it against 749 with it,
+# so the count the claim is checked against moved with the runner's image.
+pyyaml>=6
