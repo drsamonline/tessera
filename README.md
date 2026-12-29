@@ -47,7 +47,9 @@ Every change is chained and verifiable, on your own hardware.</p>
 > **Project status: a specification, a reference implementation that runs, and a demo that starts both halves.**
 >
 > **What runs today.** `python3 -m tessera.api` serves the HTTP API. `python3 -m tessera.demo` starts the API and the
-> console together on free ports and prints one link that works. 746 tests pass and 4 are skipped. Every connector in the repository is
+> console together on free ports and prints one link that works. 746 tests pass and 4 are skipped with the standard library alone; **747 pass and 3 are skipped once
+> `requirements-dev.txt` is installed** (pglast), and **749 pass and 1 is skipped with PyYAML and
+> openapi-spec-validator as well**, because those tests skip themselves when the package is absent. Every connector in the repository is
 > checked against a 16-check suite, and the result is generated rather than typed
 > ([CONFORMANCE.md](CONFORMANCE.md)). The Postgres DDL is parsed by Postgres's own parser
 > ([docs/39](docs/39-postgres.md)).
@@ -211,6 +213,8 @@ python3 -m tessera.cli timeline              # what we knew vs what was true, th
 python3 -m tessera.bench --gate              # measure, and fail on a regression
 python3 -m tessera.jargon                    # the lint that blocks release
 python3 -m unittest discover -s tests -t .   # 746 tests, 4 skipped
+python3 -m pytest tests                      # 747 passed, 3 skipped (with requirements-dev.txt)
+# 749 passed, 1 skipped with PyYAML and openapi-spec-validator installed too
 python3 -m tessera.fuzz                      # four property suites
 python3 scripts/smoke.py                     # one call into every module
 python3 scripts/check_docs.py                # docs and landing page match the tree
