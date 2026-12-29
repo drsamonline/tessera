@@ -50,8 +50,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Install the dev requirements, which three tests reach
-        run: python3 -m pip install --quiet -r requirements-dev.txt
+      # pytest is the runner the gate calls; the dev requirements do not include it.
+      - name: Install the dev requirements, which three tests reach, and pytest
+        run: |
+          python3 -m pip install --quiet -r requirements-dev.txt
+          python3 -m pip install --quiet pytest
       - name: The five checks, pinned to gate-kit's canonical commit
         run: |
           git clone --quiet https://github.com/drsamonline/gate-kit /tmp/gate-kit
