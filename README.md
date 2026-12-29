@@ -212,7 +212,7 @@ python3 -m tessera.cli schema                # print and check both contracts
 python3 -m tessera.cli timeline              # what we knew vs what was true, then revert and mirror
 python3 -m tessera.bench --gate              # measure, and fail on a regression
 python3 -m tessera.jargon                    # the lint that blocks release
-python3 -m unittest discover -s tests -t .   # 746 tests, 4 skipped
+python3 -m unittest discover -s tests -t .   # 750 tests: 746 pass, 4 skip on the standard library
 python3 -m pytest tests                      # 747 passed, 3 skipped (with requirements-dev.txt)
 # 749 passed, 1 skipped with PyYAML and openapi-spec-validator installed too
 python3 -m tessera.fuzz                      # four property suites
